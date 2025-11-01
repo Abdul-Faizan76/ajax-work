@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container mt-5">
+        <form id="myFoam">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username:</label>
+                <input type="text" class="form-control" id="username" name="username">
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" class="form-control" id="email" name="email">
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Message:</label>
+                <textarea  class="form-control" id="message" name="message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btnm-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        $(document).ready(function(){
+            $('#myFoam').submit(function(event){
+                event.preventDefault();
+
+                let isValid=true;
+                const username= $('#username').val().trim();
+                const email= $('#email').val().trim();
+                const message= $('#message').val().trim();
+                
+                if (username===''){
+                    alert('Username is required');
+                    isValid = false;
+                }
+                if (email===''){
+                    alert('Email is required');
+                    isValid = false;
+                }
+                if (message===''){
+                    alert('Message is required');
+                    isValid = false;
+                }
+                if(isValid){
+                    const formData = {
+                        username: username,
+                        email: email,
+                        message: message
+                    };
+                    $.ajax({
+                        url:'https://jsonplaceholder.typicode.com/posts',
+                        type: 'POST',
+                        data: JSON.stringify(formData),
+                        contentType: ' application/json; charset=utf-8',
+                        dataType:'json',
+                        success: function(response){alert('Form submitted successfully!');
+                            console.log('server response:',response);
+                        },
+                        error: function(xhr, status, error){
+                            console.error('Error:',error);
+                        }
+
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
